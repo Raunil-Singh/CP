@@ -1,79 +1,110 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
-
+#include <algorithm>
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds;
 using namespace std;
 
+#ifdef BG // use flag -DBG when compiling to enable
+#include <dbg.h>
+#define FAST_IO ;
+#else
+#define dbg(x, ...) ;
+#endif
+
 template <typename T>
 using ordered_set =
-    tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+    tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
 // order_of_key (k) : Number of items strictly smaller than k .
 // find_by_order(k) : K-th element in a set (counting from zero).
 // use less_equal for multiple entries
 
-#define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(v) for(auto &temporary_variable : v) cin >> temporary_variable
+template<typename T>
+void read(T& x) {
+    cin >> x;
+}
+template<typename T1, typename T2>
+void read(pair<T1, T2>& p) {
+    read(p.first);
+    read(p.second);
+}
+template<typename T>
+void read(vector<T>& v) {
+    for (auto& x : v)
+        read(x);
+}
+template<typename T, size_t N>
+void read(array<T, N>& a) {
+    for (auto& x : a)
+        read(x);
+}
+
+#define inp(x) read(x)
+#define int int64_t // upto 9.2 * (10^18)
+#define uint uint64_t // upto 1.8 * (10^19)
 #define all(x) x.begin(), x.end()
 #define mpr(x, y) make_pair(x, y)
 
 mt19937_64 RNG(chrono::steady_clock::now().time_since_epoch().count());
 
 const long double eps = 1e-12;
+constexpr int MOD = 998244353;
 
-// -std=c++17 -O2 -DLOCAL_PROJECT -Wshadow -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -fsanitize=address -fsanitize=undefined
+inline void preprocessing() {
 
-bool solve(vector<pair<int, int>>&v, vector<int>&res, int pos, int left, int sum)
-{
-    if(res.size()-2 == pos)
-    {
-        int curr = 0;
-        for(int i = 0 ; i<pos ; i++) curr += v[res[i]].F;
-        int l = left, r = v.size()-1;
-        while(l<r)
-        {
-            if(curr + v[l].F + v[r].F < sum) l++;
-            else if(curr + v[l].F + v[r].F > sum) r--;
-            else
-            {
-                res[pos] = l;
-                res[pos+1] = r;
-                priority_queue<int, vector<int>, greater<int>> pq;
-                for(int num : res) pq.push(v[num].S);
-                while(!pq.empty())
-                {
-                    cout << pq.top() << " ";
-                    pq.pop();
-                }
-                cout << "\n";
-                return true;
-            }
-        }
-        return false;
-    }
-    int x = v.size() - 2;
-    for(int i = left ; i<x ; i++)
-    {
-        res[pos] = i;
-        if(solve(v, res, pos+1, i+1, sum)) return true;
-    }
-    return false;
+    // Code here
+
 }
 
+void solve(int tc_no) {
+    
+    // cout << "Case #" << tc_no << ": ";
+    int n, x;
+    cin >> n >> x;
+    
+    vector<pair<int, int>> vp(n);
 
-signed main()
-{
+    for(int i = 0 ; i<n ; i++) {
+        int temp; cin >> temp;
+        vp[i] = std::move(mpr(temp, i+1));
+    }
+
+    auto cmp = [](const auto& a, const auto& b) {
+        return a.first < b.first || (a.first == b.first && a.second < b.second);
+    };
+
+    sort(all(vp), cmp);
+    
+    for(int i = 0 ; i<n ; i++) {
+        for(int j = i+1 ; j<n ; j++) {
+            int tar = x - vp[i].first - vp[j].first;
+            if(tar < vp[j].first) continue;
+            auto itr = lower_bound(all(vp), mpr(tar, (tar == vp[j].first)*(vp[j].second+1)), cmp);
+            if(itr != vp.end() && itr->first + vp[i].first + vp[j].first == x) {
+                cout << vp[i].second << " " << vp[j].second << " " << itr->second << "\n";
+                return;
+            }
+        }
+    }
+
+    cout << "IMPOSSIBLE\n";
+
+}
+// Note: Ensure all template parameters are updated!
+
+/****              Algorithm keypoints:
+    here:
+    
+    
+    
+****/
+
+int32_t main() {
+    #ifdef BG
     auto begin = std::chrono::high_resolution_clock::now();
+    #else
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    #endif
 
     // freopen("input.txt", "r", stdin);
     // freopen("output.txt", "w", stdout);
@@ -81,22 +112,27 @@ signed main()
     // cout << fixed;
     cout << setprecision(10);
 
-    int n, sum;
-    cin >> n >> sum;
-    vector<pair<int, int>> v(n);
-    for(int i = 0 ; i<n ; i++)
-    {
-        int num; cin >> num;
-        v[i] = mpr(num, i+1);
-    }
+    preprocessing();
 
-    sort(all(v));
+    int t{1};
+    // cin >> t; // Update me!
+    for(int i{1} ; i<=t ; i++)
+        solve(i);
 
-    vector<int> res(3);
-    if(!solve(v, res, 0, 0, sum)) cout << "IMPOSSIBLE\n";
-
+    #ifdef BG
     auto end = std::chrono::high_resolution_clock::now();
     auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(end - begin);
     cerr << "Time measured: " << elapsed.count() * 1e-9 << " seconds.\n"; 
+    #endif
+
     return 0;
 }
+
+
+// ======= CHECKLIST =======
+// Notebook  : 
+// Using it? : 
+// Sol Proof : 
+// algo noted: 
+// Update the number of testcases: 
+// Start coding ;)

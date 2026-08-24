@@ -1,72 +1,26 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
+#include <iostream>
+#include <vector>
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-using namespace __gnu_pbds;
-using namespace std;
+int main() {
+    int a, b;
+    std::cin >> a >> b;
+    std::vector<std::vector<int>> dp(a+1, std::vector<int>(b+1, (a+1)*(b+1)));
 
-#define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(n, v) for(ll i = 0 ; i<n ; i++) cin >> v[i]
+    for(int i = 0 ; i<=std::min(a, b) ; i++) {
+        dp[i][i] = 0;
+    }
 
-signed main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    for(int i = 0 ; i<=a ; i++) dp[i][0] = 0;
+    for(int i = 0 ; i<=b ; i++) dp[0][i] = 0;
 
-    // For IO in txt file
-    // freopen("input.txt", "r", stdin);
-    // freopen("output.txt", "w", stdout);
-
-    ll a, b;
-    cin >> a >> b;
-
-    vector<vector<int>> dp(a, vector<int>(b));
-
-    for(ll i = 0 ; i<a ; i++) dp[i][0] = i;
-    for(ll i = 0 ; i<b ; i++) dp[0][i] = i;
-
-    for(ll i = 1 ; i<a ; i++)
-    {
-        ll m = i+1;
-        for(ll j = 1 ; j<b ; j++)
-        {
-            ll n = j+1;
-            if(i==j)
-            {
-                dp[i][j] = 0;
-                continue;
-            }
-            dp[i][j] = INT_MAX;
-            for(ll x = 1 ; x<=m-x ; x++)
-            {
-                dp[i][j] = min(dp[x-1][j] + dp[m-x-1][j] + 1, dp[i][j]);
-            }
-            for(ll x = 1 ; x<=n-x ; x++)
-            {
-                dp[i][j] = min(dp[i][x-1] + dp[i][n-x-1] + 1, dp[i][j]);
-            }
+    for(int i = 1 ; i<=a ; i++) {
+        for(int j = 1 ; j<=b ; j++) {
+            int ans = dp[i][j];
+            for(int k = 0 ; k<=i ; k++) ans = std::min(ans, dp[k][j] + dp[i-k][j] + 1);
+            for(int k = 0 ; k<=j ; k++) ans = std::min(ans, dp[i][k] + dp[i][j-k] + 1);
+            dp[i][j] = ans;
         }
     }
 
-    // for(ll i = 0 ; i<a ; i++)
-    // {
-    //     for(ll j = 0 ; j<b ; j++)
-    //     {
-    //         cout << dp[i][j] << " ";
-    //     }
-    //     cout << " # \n";
-    // }
-
-    cout << dp[a-1][b-1] << "\n";
-    
-    return 0;
+    std::cout << dp[a][b] << "\n";
 }

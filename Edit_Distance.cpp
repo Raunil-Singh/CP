@@ -1,54 +1,29 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
+#include <algorithm>
+#include <iostream>
+#include <vector>
+#include <string>
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-using namespace __gnu_pbds;
-using namespace std;
+int main() {
+    std::string a, b;
+    std::cin >> a >> b;
 
-#define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(n, v) for(ll i = 0 ; i<n ; i++) cin >> v[i]
+    int n = a.length(), m = b.length();
+    std::vector<std::vector<int>> dp(n+1, std::vector<int>(m+1, n+m+n+m));
+    
+    for(int i = 0 ; i<=n ; i++) dp[i][0] = i;
+    for(int i = 0 ; i<=m ; i++) dp[0][i] = i;
 
-signed main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-
-    // For IO in txt file
-    // freopen("input.txt", "r", stdin);
-    // freopen("output.txt", "w", stdout);
-
-    string s1, s2;
-    cin >> s1 >> s2;
-
-    ll n1 = s1.length(), n2 = s2.length();
-
-    vector<vector<int>> dp(n1+1, vector<int>(n2+1));
-    dp[0][0] = 0;
-
-    for(ll i = 1 ; i<=n1 ; i++) dp[i][0] = i;
-    for(ll i = 1 ; i<=n2 ; i++) dp[0][i] = i;
-
-    for(ll i = 1 ; i<=n1 ; i++)
-    {
-        for(ll j = 1 ; j<=n2 ; j++)
-        {
-            dp[i][j] = min(min(dp[i-1][j], dp[i][j-1]), dp[i-1][j-1])+1;
-            if(s1[i-1] == s2[j-1]) dp[i][j] = min(dp[i][j], dp[i-1][j-1]);
-            // cout << dp[i][j] << " ";
+    for(int i = 1 ; i<=n ; i++) {
+        for(int  j = 1 ; j<=m ; j++) {
+            int del = (a[i-1] != b[j-1]);
+            dp[i][j] = std::min(dp[i][j], dp[i-1][j-1] + del);
+            dp[i][j] = std::min(dp[i][j], dp[i-1][ j ] + 1);
+            dp[i][j] = std::min(dp[i][j], dp[ i ][j-1] + 1);
+            // std::cout << dp[i][j] << " ";
         }
-        // cout << " # \n";
+        // std::cout << "\n";
     }
 
-    cout << dp[n1][n2] << "\n";
+    std::cout << dp[n][m] << "\n";
     
-    return 0;
 }

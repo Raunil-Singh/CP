@@ -1,56 +1,26 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
+#include <iostream>
+#include <numeric>
+#include <vector>
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-using namespace __gnu_pbds;
-using namespace std;
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> coins(n);
+    for(auto &x : coins) std::cin >> x;
 
-#define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(n, v) for(ll i = 0 ; i<n ; i++) cin >> v[i]
+    int sum = std::accumulate(coins.begin(), coins.end(), 0);
 
-signed main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-
-    // For IO in txt file
-    // freopen("input.txt", "r", stdin);
-    // freopen("output.txt", "w", stdout);
-
-    ll n;
-    cin >> n;
-    vector<int> v(n); inp(n, v);
-
-    int sum = accumulate(v.begin(), v.end(), 0);
-    vector<bool> dp(sum+1, false);
+    std::vector<bool> dp(sum+1);
     dp[0] = true;
 
-    sum = 0;
-    for(ll num : v)
-    {
-        sum += num;
-        for(ll i = sum ; i>=num ; i--)
-        dp[i] = (dp[i] || dp[i-num]);
+    for(int coin : coins) {
+        for(int i = sum ; i-coin >= 0 ; i--) dp[i] = (dp[i] || dp[i-coin]);
     }
-    
-    ll count = 0;
-    for(ll i = 1 ; i<=sum ; i++)
-        count += dp[i];
 
-    cout << count << "\n";
-    for(ll i = 1 ; i<=sum ; i++)
-        if(dp[i]) cout << i << " ";
-    
-    cout << "\n";
+    int cnt = 0;
+    for(int i = 1 ; i<=sum ; i++) cnt += dp[i];
 
-    return 0;
+    std::cout << cnt << "\n";
+    for(int i = 1 ; i<=sum ; i++) if(dp[i]) std::cout << i << " ";
+    std::cout << std::endl;
 }

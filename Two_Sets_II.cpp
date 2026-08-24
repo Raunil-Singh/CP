@@ -1,57 +1,37 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-using namespace __gnu_pbds;
-using namespace std;
+#include <iostream>
+#include <vector>
 
 #define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(n, v) for(ll i = 0 ; i<n ; i++) cin >> v[i]
-#define MOD 1000000007
 
-signed main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+constexpr int MOD = 1'000'000'007;
 
-    // For IO in txt file
-    // freopen("input.txt", "r", stdin);
-    // freopen("output.txt", "w", stdout);
+int power(int a, int p) {
+    if(p == 0) return 1;
+    else if(p&1) return (a * power((a*a) % MOD, p/2)) % MOD;
+    else return power((a*a) % MOD, p/2);
+}
 
-    ll n;
-    cin >> n;
+signed main() {
+    int n;
+    std::cin >> n;
 
-    if(n*(n+1)%4 != 0)
-    {
-        cout << "0\n";
+    int summation = n*(n+1)/2;
+
+    if(summation&1) {
+        std::cout << "0\n";
         return 0;
     }
 
-    vector<vector<int>> dp(n*(n+1)/4, vector<int>(n+1, 0));
-    for(ll i = 2 ; i<=n && i<n*(n+1)/4 ; i++)
-    {
-        dp[i][i] = 1;
-    }
+    std::vector<int> sum(summation/2 + 1);
 
-    for(ll i = 0 ; i<n*(n+1)/4 ; i++)
-    {
-        for(ll j = n-1 ; j>1 ; j--)
-        {
-            if(i<=j) continue;
-            dp[i][j] = (dp[i-j][j+1] + dp[i][j+1]) % MOD;
+    sum[0] = 1;
+
+    for(int curr = 1 ; curr <= n ; curr++) {
+        for(int pos = summation/2 ; pos-curr >= 0 ; pos--) {
+            sum[pos] = (sum[pos] + sum[pos-curr]) % MOD;
         }
     }
 
-    cout << (dp.back())[2] << "\n";
-    
-    return 0;
+    std::cout << (sum[summation/2] * power(2, MOD-2)) % MOD << "\n";
+
 }

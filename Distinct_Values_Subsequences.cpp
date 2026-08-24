@@ -1,24 +1,24 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
-
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds;
 using namespace std;
 
-#define ordered_set tree<int, null_type,less<int>, rb_tree_tag,tree_order_statistics_node_update> // @Nilayan17
+#ifdef BG // use flag -DBG when compiling to enable
+#include <dbg.h>
+#define FAST_IO ;
+#else
+#define dbg(x, ...) ;
+#endif
+
+template <typename T>
+using ordered_set =
+    tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 // order_of_key (k) : Number of items strictly smaller than k .
 // find_by_order(k) : K-th element in a set (counting from zero).
 // use less_equal for multiple entries
 
-#define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
+#define int int64_t // upto 9.2 * (10^18)
+#define uint uint64_t // upto 1.8 * (10^19)
 #define inp(v) for(auto &temporary_variable : v) cin >> temporary_variable
 #define all(x) x.begin(), x.end()
 #define mpr(x, y) make_pair(x, y)
@@ -26,16 +26,106 @@ using namespace std;
 mt19937_64 RNG(chrono::steady_clock::now().time_since_epoch().count());
 
 const long double eps = 1e-12;
+constexpr int MOD = 1'000'000'007;
 
-#define MOD 1000000007
+inline void preprocessing() {
 
-// -std=c++17 -O2 -DLOCAL_PROJECT -Wshadow -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -fsanitize=address -fsanitize=undefined
+    // Code here
 
-signed main()
+}
+
+struct Mint
 {
+    int value;
+    static const int MOD_value = MOD;
+ 
+    Mint(long long v = 0)
+    {
+        value = v % MOD;
+        if (value < 0)
+            value += MOD;
+    }
+    Mint(long long a, long long b) : value(0)
+    {
+        *this += a;
+        *this /= b;
+    }
+ 
+    Mint &operator+=(Mint const &b)
+    {
+        value += b.value;
+        if (value >= MOD)
+            value -= MOD;
+        return *this;
+    }
+    Mint &operator-=(Mint const &b)
+    {
+        value -= b.value;
+        if (value < 0)
+            value += MOD;
+        return *this;
+    }
+    Mint &operator*=(Mint const &b)
+    {
+        value = (long long)value * b.value % MOD;
+        return *this;
+    }
+ 
+    friend Mint mexp(Mint a, long long e)
+    {
+        Mint res = 1;
+        while (e)
+        {
+            if (e & 1)
+                res *= a;
+            a *= a;
+            e >>= 1;
+        }
+        return res;
+    }
+    friend Mint inverse(Mint a) { return mexp(a, MOD - 2); }
+ 
+    Mint &operator/=(Mint const &b) { return *this *= inverse(b); }
+    friend Mint operator+(Mint a, Mint const b) { return a += b; }
+    friend Mint operator-(Mint a, Mint const b) { return a -= b; }
+    friend Mint operator-(Mint const a) { return 0 - a; }
+    friend Mint operator*(Mint a, Mint const b) { return a *= b; }
+    friend Mint operator/(Mint a, Mint const b) { return a /= b; }
+    friend std::ostream &operator<<(std::ostream &os, Mint const &a) { return os << a.value; }
+    friend bool operator==(Mint const &a, Mint const &b) { return a.value == b.value; }
+    friend bool operator!=(Mint const &a, Mint const &b) { return a.value != b.value; }
+};
+
+void solve(int tc_no) {
+    
+    // cout << "Case #" << tc_no << ": ";
+    int n;
+    cin >> n;
+    map<int, int> mpp;
+    for(int i = 0 ; i<n ; i++) { int x; cin >> x; mpp[x]++; }
+
+    Mint ans = 1;
+    for(auto [a, b] : mpp) { ans *= b+1; }
+
+    cout << ans-1 << "\n";
+
+}
+// Note: Ensure all template parameters are updated!
+
+/****              Algorithm keypoints:
+    here:
+    
+    
+    
+****/
+
+int32_t main() {
+    #ifdef BG
     auto begin = std::chrono::high_resolution_clock::now();
+    #else
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    #endif
 
     // freopen("input.txt", "r", stdin);
     // freopen("output.txt", "w", stdout);
@@ -43,19 +133,27 @@ signed main()
     // cout << fixed;
     cout << setprecision(10);
 
-    int n;
-    cin >> n;
-    vector<int> v(n); inp(v);
+    preprocessing();
 
-    int ans = 1;
-    map<int, int> mpp;
-    for(int num : v) mpp[num]++;
-    for(auto [a, b] : mpp) ans = (ans * (b+1)) % MOD;
+    int t{1};
+    // cin >> t; // Update me!
+    for(int i{1} ; i<=t ; i++)
+        solve(i);
 
-    cout << (ans - 1 + MOD) % MOD << "\n";
-
+    #ifdef BG
     auto end = std::chrono::high_resolution_clock::now();
     auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(end - begin);
     cerr << "Time measured: " << elapsed.count() * 1e-9 << " seconds.\n"; 
+    #endif
+
     return 0;
 }
+
+
+// ======= CHECKLIST =======
+// Notebook  : 
+// Using it? : 
+// Sol Proof : 
+// algo noted: 
+// Update the number of testcases: 
+// Start coding ;)

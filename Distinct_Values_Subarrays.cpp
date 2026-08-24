@@ -40,14 +40,15 @@ void solve(int tc_no) {
     int n;
     cin >> n;
     vector<int> v(n); inp(v);
-    map<int, int> mpp;
+
+    v.push_back(v.back());
+    
     int ans = 0;
-    int end = 0;
-    for(int i = 0 ; i<n ; i++) {
-        int curr = mpp[v[i]];
-        mpp[v[i]] = i+1;
-        end = max(end, curr);
-        ans += i - end + 1;
+    set<int> s;
+    queue<int> q;
+    for(int x : v) {
+        while(s.find(x) != s.end()) { ans += q.size(); s.erase(q.front()); q.pop(); }
+        q.push(x); s.insert(x);
     }
 
     cout << ans << "\n";

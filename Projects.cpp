@@ -1,57 +1,38 @@
-// ╔═══════════════════╗
-// ║   By _Trefoil_    ║
-// ╚═══════════════════╝
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-using namespace __gnu_pbds;
-using namespace std;
+#include <vector>
+#include <iostream>
+#include <map>
+#include <algorithm>
 
 #define int long long
-#define ll long long // upto 9.2 * (10^18)
-#define ull unsigned long long // upto 1.8 * (10^19)
-#define pb(x) push_back(x)
-#define ppb(x) pop_back(x)
-#define F first
-#define S second
-#define inp(n, v) for(ll i = 0 ; i<n ; i++) cin >> v[i]
 
-signed main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+signed main() {
+    int n;
+    std::cin >> n;
+    std::vector<std::pair<int, int>> vp(n);
 
-    // For IO in txt file
-    // freopen("input.txt", "r", stdin);
-    // freopen("output.txt", "w", stdout);
+    std::map<std::pair<int, int>, int> cst;
 
-    ll n; cin >> n;
-
-    priority_queue<vector<int>> pq;
-
-    for(ll i = 0 ; i<n ; i++)
-    {
-        vector<int> v(3);
-        cin >> v[0] >> v[1] >> v[2];
-        pq.push(v);
+    for(int i = 0 ; i<n ; i++) {
+        int a, b, c;
+        std::cin >> a >> b >> c;
+        vp[i] = {b, a};
+        cst[vp[i]] = std::max(cst[vp[i]], c);
     }
 
-    map<int,int> m;
-    m[INT_MAX] = 0;
+    std::sort(vp.begin(), vp.end());
 
-    while(!pq.empty())
-    {
-        vector<int> curr = pq.top(); pq.pop();
-        // cout << curr[0] << " " << curr[1] << " " << curr[2] << " ";
-        if(m.find(curr[0])==m.end())
-            m[curr[0]] = 0;
-        m[curr[0]] = max(m[curr[0]], m.lower_bound(curr[1]+1)->second + curr[2]);
-        m[curr[0]] = max(m[curr[0]], m.lower_bound(curr[0]+1)->second);
-        // cout << m[curr[0]] << " # \n";
+    std::map<int, int> tot;
+
+    tot[0] = 0;
+
+    for(auto [en, st] : vp) {
+        int ans = (tot.rbegin()->second);
+        auto itr = tot.upper_bound(st-1);
+        itr--;
+        ans = std::max(ans, itr->second + cst[{en, st}]);
+        tot[en] = ans;
     }
-    
-    cout << (m.lower_bound(0)->second) << "\n";
 
-    return 0;
+    std::cout << tot.rbegin()->second << "\n";
+
 }
