@@ -1,0 +1,4 @@
+#!/bin/bash
+
+mkdir -p "contests/$1"
+echo "Created contests/$1"

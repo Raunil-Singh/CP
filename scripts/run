@@ -1,0 +1,6 @@
+#!/bin/bash
+
+g++ -std=c++17 -O2 "$1.cpp" -o solution &&
+./solution < input.txt > output.txt
+
+echo "Output saved to output.txt"
