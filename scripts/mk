@@ -8,4 +8,3 @@ if [ -z "$CP_DIR" ]; then
 fi
 
 cp "$CP_DIR/templates/base.cpp" "$1.cpp"
-echo "Created $1.cpp"

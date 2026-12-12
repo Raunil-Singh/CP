@@ -1,4 +1,6 @@
 #!/bin/bash
 
 mkdir -p "contests/$1"
-echo "Created contests/$1"
+cd "contests/$1"
+touch input.txt
+touch output.txt
