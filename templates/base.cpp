@@ -5,6 +5,7 @@ using namespace std;
 #define int long long // upto 9.2 * (10^18)
 #define vi vector<int>
 #define vpii vector<pair<int, int>>
+#define vvpii vector<vector<pair<int, int>>>
 #define pii pair<int, int>
 #define vvi vector<vector<int>>
 #define all(x) x.begin(), x.end()
@@ -13,6 +14,7 @@ mt19937_64 RNG(chrono::steady_clock::now().time_since_epoch().count());
 
 const long double eps = 1e-12;
 constexpr int MOD = 998244353;
+constexpr int inf = 1LL<<60;
 
 void preprocessing() {
 }
