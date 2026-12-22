@@ -3,3 +3,4 @@
 *.vscode
 *input.txt
 *output.txt
+*expected.txt

@@ -5,11 +5,25 @@ CP_DIR="$(git rev-parse --show-toplevel 2>/dev/null)" || {
     exit 1
 }
 
-[ -n "$1" ] || { echo "Usage: mk <problem-name>"; exit 1; }
+FORCE=0
+NAME=""
 
-FILE="$1.cpp"
+for arg in "$@"; do
+    case "$arg" in
+        -f) FORCE=1 ;;
+        -*) echo "Unknown option: $arg"; exit 1 ;;
+        *)
+            [ -z "$NAME" ] || { echo "Usage: mk [-f] <problem-name>"; exit 1; }
+            NAME="$arg"
+            ;;
+    esac
+done
 
-if [ ! -f "$FILE" ]; then
+[ -n "$NAME" ] || { echo "Usage: mk [-f] <problem-name>"; exit 1; }
+
+FILE="$NAME.cpp"
+
+if [ "$FORCE" -eq 1 ] || [ ! -e "$FILE" ]; then
     cp "$CP_DIR/templates/base.cpp" "$FILE" || exit 1
 fi
 
