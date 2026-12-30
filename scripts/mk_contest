@@ -4,3 +4,4 @@ mkdir -p "contests/$1"
 cd "contests/$1"
 touch input.txt
 touch output.txt
+touch expected.txt

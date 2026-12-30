@@ -30,6 +30,7 @@ int32_t main() {
     // freopen("output.txt", "w", stdout);
 
     // cout << fixed;
+    // cout << scientific;
     cout << setprecision(10);
 
     preprocessing();
